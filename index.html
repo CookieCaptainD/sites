@@ -1,35 +1,29 @@
-<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html lang="pt-PT" data-tema="escuro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <title>Análise de dados — CookieCaptainD</title>
+<link rel="stylesheet" href="linha-grafica.css">
 <style>
-:root{--paper:#F4F8FB;--panel:#FFFFFF;--panel-2:#E3EEF7;--ink:#11333A;--ink-2:#526A78;--line:#BFD3E3;--accent:#025688;--highlight:#A85C00;--focus:#025688}
-body.tema-escuro{--paper:#0B1119;--panel:#141C26;--panel-2:#1C2733;--ink:#E8EDF2;--ink-2:#A7B8C4;--line:#2A3B49;--accent:#69ADEE;--highlight:#E8A33D;--focus:#8CCBFF;color-scheme:dark}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Figtree",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-::selection{background:var(--highlight);color:#11333A}
-a{color:inherit}:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-.wrap{max-width:1120px;margin:0 auto;padding:clamp(24px,5vw,64px) clamp(16px,4vw,32px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#11333A}a{color:inherit}:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.wrap{max-width:var(--max,1440px);margin:0 auto;padding:clamp(24px,5vw,64px) clamp(16px,4vw,32px)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:clamp(24px,5vw,48px)}
-.brand{font:800 44px/0.98 system-ui,sans-serif;letter-spacing:-.03em;margin:0;max-width:18ch}
-#btn-tema{font:600 13px system-ui,sans-serif;padding:10px 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;white-space:nowrap}
-#btn-tema:hover{border-color:var(--highlight)}
-.hero{margin-bottom:clamp(24px,4vw,40px)}
-.hero p{color:var(--ink-2);font-size:clamp(14px,1.2vw,16px);max-width:60ch;margin:12px 0 0}
-h2{font:700 14px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.brand{font:700 clamp(32px,4vw,48px)/1.0 var(--sans);letter-spacing:-.03em;margin:0;max-width:18ch}
+#btn-tema{font:600 13px var(--sans);padding:10px 14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel);color:var(--ink);cursor:pointer;white-space:nowrap}
+#btn-tema:hover{border-color:var(--accent)}
+.hero{margin-bottom:clamp(24px,4vw,40px)}.hero p{color:var(--ink-2);font-size:clamp(14px,1.2vw,16px);max-width:60ch;margin:12px 0 0}
+h2{font:700 14px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 section{margin-top:clamp(28px,4vw,44px)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.card{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,2.2vw,24px);text-decoration:none;color:inherit;min-width:0;overflow-wrap:anywhere;transition:border-color .18s ease,transform .18s ease}
-.card{border-top:3px solid var(--accent)}
-.card h3{margin:0;font:700 24px/1.2 system-ui,sans-serif;letter-spacing:-.02em;padding-right:28px}
+.card{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.2vw,24px);text-decoration:none;color:inherit;min-width:0;overflow-wrap:anywhere;box-shadow:var(--shadow);transition:border-color .18s ease}
+.card{border-top:3px solid var(--primary)}
+.card h3{margin:0;font:700 24px/1.2 var(--sans);letter-spacing:-.02em}
 .card p{margin:0;color:var(--ink-2);font-size:15px}
-.card .acao{margin-top:auto;padding-top:8px;color:var(--highlight);font-weight:600;font-size:14px}
-.card:hover{border-color:var(--highlight);transform:translateY(-2px)}
-.card .acao{color:var(--highlight);font-weight:600;font-size:14px}
-
+.card .acao{margin-top:auto;padding-top:8px;color:var(--accent);font-weight:600;font-size:14px}
+.card:hover{border-color:var(--accent)}
 footer{margin-top:clamp(32px,5vw,56px);padding-top:18px;border-top:1px solid var(--line);color:var(--ink-2);font-size:13px}
-@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}html{scroll-behavior:auto}}
-@media(max-width:560px){.top{flex-wrap:wrap}.brand{max-width:none}}
-</style><link rel="stylesheet" href="linha-grafica.css"></head>
-<body class="tema-escuro"><div class="wrap">
+@media(prefers-reduced-motion:reduce){.card{transition:none}html{scroll-behavior:auto}}@media(max-width:560px){.top{flex-wrap:wrap}.brand{max-width:none}}
+</style></head>
+<body><div class="wrap">
 <div class="top"><h1 class="brand">Análise de dados</h1><button id="btn-tema" type="button" aria-label="Alternar tema claro/escuro">Tema claro</button></div>
 <div class="hero"><p>Painéis e relatórios de quiosque eletrónico e SARA. Genéricos para qualquer USF, ou específicos da USF Ramalde. Nada sai do teu dispositivo.</p></div>
 <section><h2>Genéricos, qualquer USF</h2><div class="grid">
@@ -37,11 +31,11 @@ footer{margin-top:clamp(32px,5vw,56px);padding-top:18px;border-top:1px solid var
 <a class="card" href="analise-sara/"><h3>Análise SARA</h3><p>Dashboard analítico de chamadas da central telefónica SARA de qualquer USF.</p><span class="acao">Abrir</span></a>
 </div></section>
 <section><h2>USF Ramalde</h2><div class="grid">
-<a class="card protegida" href="analise-quiosque-usf-ramalde/"><h3>Análise Quiosque USF Ramalde</h3><p>Relatório analítico dos dados do quiosque eletrónico da USF Ramalde.</p><span class="acao">Acesso com palavra-passe</span></a>
-<a class="card protegida" href="analise-sara-usf-ramalde/"><h3>Análise SARA USF Ramalde</h3><p>Dashboard analítico das chamadas da central telefónica SARA da USF Ramalde.</p><span class="acao">Acesso com palavra-passe</span></a>
+<a class="card" href="analise-quiosque-usf-ramalde/"><h3>Análise Quiosque USF Ramalde</h3><p>Relatório analítico dos dados do quiosque eletrónico da USF Ramalde.</p><span class="acao">Acesso com palavra-passe</span></a>
+<a class="card" href="analise-sara-usf-ramalde/"><h3>Análise SARA USF Ramalde</h3><p>Dashboard analítico das chamadas da central telefónica SARA da USF Ramalde.</p><span class="acao">Acesso com palavra-passe</span></a>
 </div></section>
 <footer>CookieCaptainD · todos os sites abrem em dark mode com alternância claro/escuro.</footer>
 </div>
-<script>(function(){var K='hub-tema',btn=document.getElementById('btn-tema');
-function aplica(e){document.body.classList.toggle('tema-escuro',e);btn.textContent=e?'Tema claro':'Tema escuro';try{localStorage.setItem(K,e?'escuro':'claro');}catch(_){}}
-var g=null;try{g=localStorage.getItem(K);}catch(_){}aplica(g!=='claro');btn.addEventListener('click',function(){aplica(!document.body.classList.contains('tema-escuro'));});})();</script></body></html>
+<script>(function(){var K='hub-tema',btn=document.getElementById('btn-tema'),h=document.documentElement;
+function aplica(e){h.setAttribute('data-tema',e?'escuro':'claro');btn.textContent=e?'Tema claro':'Tema escuro';try{localStorage.setItem(K,e?'escuro':'claro');}catch(_){}}
+var g=null;try{g=localStorage.getItem(K);}catch(_){}aplica(g!=='claro');btn.addEventListener('click',function(){aplica(h.getAttribute('data-tema')!=='escuro');});})();</script></body></html>
