@@ -29,3 +29,4 @@
 
 #gate h2, #auth-gate h2 { color: #edf4f8 !important; }
 #gate p, #gate label, #auth-gate p { color: #c3d3de !important; }
+#gate p, #gate label, #gate-err { color: #c3d3de !important; }
