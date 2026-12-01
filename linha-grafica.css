@@ -26,3 +26,6 @@
   border-radius: var(--radius-sm, 10px) !important; background: #0f6c8c !important; font: inherit !important; font-weight: 600 !important;
 }
 #gate button[type=submit], #auth-gate button { color: #fff !important; }
+
+#gate h2, #auth-gate h2 { color: #edf4f8 !important; }
+#gate p, #gate label, #auth-gate p { color: #c3d3de !important; }
