@@ -40,6 +40,15 @@ html[data-tema="escuro"] {
 }
 
 
+body.tema-escuro {
+  --bg: #12212d; --bg-soft: #182a38; --panel: #1a2f3f; --panel-2: #22394b;
+  --ink: #edf4f8; --ink-2: #c3d3de; --ink-3: #95acba; --line: #2f485b; --line-strong: #5d8097;
+  --primary: #7dc3dd; --primary-soft: rgba(125,195,221,.12); --accent: #7fd1c0; --focus: #7dc3dd;
+  --paper: #12212d; --highlight: #7fd1c0; --teal: #7dc3dd; --slate: #c3d3de; --signal: #7fd1c0; --amber: #7fd1c0;
+  --shadow: 0 1px 2px rgba(0,0,0,.2), 0 10px 28px rgba(0,0,0,.18);
+}
+:root { --radius: 14px; --radius-sm: 10px; }
+body { font-family: var(--sans); }
 :root { --paper: var(--bg, #f4f8fb); --highlight: var(--accent, #2a8c7a); --teal: var(--primary, #0f6c8c); --slate: var(--ink-2, #4d6477); }
 
 /* Portais de palavra-passe com a mesma linha que analise-sara */
