@@ -232,11 +232,10 @@ body.tema-escuro ::selection { background: #2A5A78; color: #F7FAFC; }
 body.tema-escuro .sidebar nav a.ativo { background: #16334A; }
 body.tema-escuro .etiqueta.facto { color: var(--teal); }
 body.tema-escuro a { color: var(--teal); }
-#btn-tema { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 500; font: 600 13px var(--sans); padding: 10px 14px; border: 1px solid var(--line-ctrl); background: var(--panel); color: var(--ink); cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.18); border-radius: var(--radius-sm, 10px); }
-#btn-tema:hover { border-color: var(--signal); }
-@media (max-width: 900px) {
-  #btn-tema { top: calc(74px + env(safe-area-inset-top, 0px)); bottom: auto; right: 12px; padding: 10px 14px; font-size: 13px; box-shadow: 0 8px 24px rgba(0,0,0,.28); border: 2px solid var(--signal); }
-}
+.acoes-lateral { display: flex; gap: 8px; align-items: stretch; }
+.acoes-lateral .exportar { flex: 1; }
+#btn-tema { font: 600 16px/1 var(--sans); color: #fff; background: transparent; border: 1px solid #3a5163; padding: 0 12px; min-width: 42px; cursor: pointer; text-align: center; border-radius: var(--radius-sm, 10px); }
+#btn-tema:hover { background: #162c3d; border-color: var(--signal); }
 
 @media print {
   @page { size: A4; margin: 12mm; }
@@ -764,11 +763,18 @@ body.tema-escuro a { color: var(--teal); }
   };
 
 
+  function atualizarBtnTema(escuro) {
+    const btn = document.getElementById('btn-tema');
+    if (!btn) return;
+    const rotulo = escuro ? 'Mudar para tema claro' : 'Mudar para tema escuro';
+    btn.textContent = escuro ? '☀' : '☾';
+    btn.setAttribute('aria-label', rotulo);
+    btn.setAttribute('title', rotulo);
+  }
   function alternarTema() {
     const escuro = document.body.classList.toggle('tema-escuro');
     try { localStorage.setItem('usf-tema', escuro ? 'escuro' : 'claro'); } catch (e) { /* file:// */ }
-    const btn = document.getElementById('btn-tema');
-    if (btn) btn.textContent = escuro ? 'Tema claro' : 'Tema escuro';
+    atualizarBtnTema(escuro);
     Object.values(renderizadores).forEach(r => { try { r(); } catch (e) {} });
   }
   function iniciarTema() {
@@ -777,7 +783,8 @@ body.tema-escuro a { color: var(--teal); }
     const escuro = guardado !== 'claro';
     document.body.classList.toggle('tema-escuro', escuro);
     const btn = document.getElementById('btn-tema');
-    if (btn) { btn.textContent = escuro ? 'Tema claro' : 'Tema escuro'; btn.addEventListener('click', alternarTema); }
+    if (btn) btn.addEventListener('click', alternarTema);
+    atualizarBtnTema(escuro);
   }
   window.__alternarTema = alternarTema;
 
@@ -923,7 +930,7 @@ body.tema-escuro a { color: var(--teal); }
 })();
 
 </script>
-<link rel="stylesheet" href="../linha-grafica.css"><style>
+<link rel="stylesheet" href="../linha-grafica.css?v=20260603"><style>
 /* mesma linha analise-sara + cantos + letra + rico */
 body, input, select, textarea, button { font-family: var(--sans); }
 body.tema-escuro { --paper:#12212d; --panel:#1a2f3f; --panel-2:#22394b; --ink:#edf4f8; --ink-2:#c3d3de; --line:#2f485b; --accent:#7fd1c0; --highlight:#7fd1c0; --primary:#7dc3dd; --signal:#7fd1c0; --teal:#7dc3dd; --amber:#7fd1c0; --slate:#c3d3de; }
@@ -945,10 +952,9 @@ section.bloco > h2 { border-bottom: 1px solid var(--line); }
     <nav><a href="#index" data-page="index">Resumo</a><a href="#procura" data-page="procura">Procura</a><a href="#tempos" data-page="tempos">Tempos</a><a href="#capacidade" data-page="capacidade">Capacidade</a><a href="#recursos" data-page="recursos">Secretariado</a><a href="#qualidade" data-page="qualidade">Qualidade</a><a href="#acoes" data-page="acoes">Ações</a></nav>
     <label class="sel-mes-global">Período <select id="sel-mes" aria-label="Escolher mês"><option value="todo">Todo o período (Out + Nov)</option><option value="2026-10">Outubro 2026</option><option value="2026-11">Novembro 2026</option></select></label>
     <span class="periodo-ativo periodo-rotulo" id="periodo-rotulo">Outubro + Novembro</span>
-    <button class="exportar" id="exportar-pdf" type="button">Exportar PDF</button>
+    <div class="acoes-lateral"><button id="btn-tema" type="button" aria-label="Mudar para tema claro" title="Tema claro">☀</button><button class="exportar" id="exportar-pdf" type="button">Exportar PDF</button></div>
     <div class="rodape">Dados do quiosque eletrónico<br>Outubro e Novembro de 2026<br>Sem dados pessoais</div>
   </aside>
-  <button id="btn-tema" type="button">Tema claro</button>
   <section class="pagina" id="index"><main>
     <div class="page-head">
       <div><h1>Resumo executivo</h1><div class="sub">Números, limites e decisões — síntese para a coordenação.</div></div>
@@ -1372,5 +1378,5 @@ section.bloco > h2 { border-bottom: 1px solid var(--line); }
     </div>
   </main></section>
 </div>
-<script src="../auth-usf-ramalde.js" defer></script></body>
+<script src="../auth-usf-ramalde.js?v=20260603" defer></script></body>
 </html>
