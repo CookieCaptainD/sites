@@ -4,7 +4,7 @@
   function start() {
     var style = document.createElement('style');
     style.textContent = [
-      '#auth-gate{position:fixed;inset:0;z-index:99999;background:#0B1119;color:#E8EDF2;display:flex;align-items:center;justify-content:center;padding:24px;font:16px/1.5 system-ui,sans-serif}',
+      '#auth-gate{position:fixed;inset:0;z-index:99999;background:#0B1119;color:#E8EDF2;display:flex;align-items:center;justify-content:center;padding:24px;font:16px/1.5 system-ui,sans-serif;color-scheme:dark}',
       '#auth-gate .caixa{width:100%;max-width:360px;background:#141C26;border:1px solid #2A3B49;border-top:3px solid #025688;padding:28px;border-radius:4px}',
       '#auth-gate h2{margin:0 0 6px;font-size:22px}#auth-gate p{margin:0 0 16px;color:#A7B8C4;font-size:14px}',
       '#auth-gate input{width:100%;padding:12px;border:1px solid #2A3B49;background:#0B1119;color:#E8EDF2;font:inherit;margin-bottom:12px}',
