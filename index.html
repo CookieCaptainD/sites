@@ -18,13 +18,13 @@ h2{font:700 14px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppe
 section{margin-top:clamp(28px,4vw,44px)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .card{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,2.2vw,24px);text-decoration:none;color:inherit;min-width:0;overflow-wrap:anywhere;transition:border-color .18s ease,transform .18s ease}
-.card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--accent);border-radius:6px 6px 0 0}
+.card{border-top:3px solid var(--accent)}
 .card h3{margin:0;font:700 24px/1.2 system-ui,sans-serif;letter-spacing:-.02em;padding-right:28px}
 .card p{margin:0;color:var(--ink-2);font-size:15px}
 .card .acao{margin-top:auto;padding-top:8px;color:var(--highlight);font-weight:600;font-size:14px}
 .card:hover{border-color:var(--highlight);transform:translateY(-2px)}
-.card::after{content:"→";position:absolute;right:20px;top:clamp(18px,2.2vw,24px);color:var(--ink-2);font-size:18px}
-.card.locked::after{content:"🔒";font-size:15px}
+.card .acao{color:var(--highlight);font-weight:600;font-size:14px}
+
 footer{margin-top:clamp(32px,5vw,56px);padding-top:18px;border-top:1px solid var(--line);color:var(--ink-2);font-size:13px}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}html{scroll-behavior:auto}}
 @media(max-width:560px){.top{flex-wrap:wrap}.brand{max-width:none}}
