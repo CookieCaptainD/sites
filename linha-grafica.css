@@ -1,67 +1,28 @@
+/* Linha gráfica partilhada — base: analise-sara. Sem ciclos; só aliases não-destrutivos. */
 :root {
-  --bg: #f4f8fb;
-  --bg-soft: #eaf1f6;
-  --panel: #ffffff;
-  --panel-2: #f7fafc;
-  --ink: #16324a;
-  --ink-2: #4d6477;
-  --ink-3: #4d6477;
-  --line: #d6e2eb;
-  --line-strong: #9cb4c5;
-  --primary: #0f6c8c;
-  --primary-soft: #e7f3f7;
-  --accent: #2a8c7a;
-  --focus: #0f6c8c;
-  --radius: 14px;
-  --radius-sm: 10px;
-  --shadow: 0 1px 2px rgba(22,50,74,.04), 0 8px 24px rgba(22,50,74,.04);
-  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
-  --sans: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --max: 1440px;
-  --pad: clamp(16px, 3vw, 32px);
-  --t: 180ms cubic-bezier(.2,.7,.2,1);
-}
-html[data-tema="escuro"] {
-  --bg: #12212d;
-  --bg-soft: #182a38;
-  --panel: #1a2f3f;
-  --panel-2: #22394b;
-  --ink: #edf4f8;
-  --ink-2: #c3d3de;
-  --ink-3: #95acba;
-  --line: #2f485b;
-  --line-strong: #5d8097;
-  --primary: #7dc3dd;
-  --primary-soft: rgba(125,195,221,.12);
-  --accent: #7fd1c0;
-  --focus: #7dc3dd;
-  --shadow: 0 1px 2px rgba(0,0,0,.2), 0 10px 28px rgba(0,0,0,.18);
+  --paper: var(--bg, #f4f8fb);
+  --highlight: var(--accent, #2a8c7a);
+  --teal: var(--primary, #0f6c8c);
+  --slate: var(--ink-2, #4d6477);
 }
 
-
-/* alias para os nomes usados pelos outros sites, mantendo a linha SARA */
-:root {
-  --paper: var(--bg); --panel-2: var(--panel-2);
-  --ink-2: var(--ink-2); --line: var(--line); --line-ctrl: var(--line-strong);
-  --accent: var(--primary); --highlight: var(--accent);
-  --signal: var(--accent); --teal: var(--primary); --slate: var(--ink-2);
-  --primary: var(--primary);
-  --radius: 14px; --radius-sm: 10px;
-}
-html[data-tema="escuro"], body.tema-escuro {
-  /* herda os valores escuros de analise-sara */
-}
-
-/* Portais de palavra-passe com a mesma linha */
-#gate, #auth-gate { font-family: var(--sans); color-scheme: dark; }
+/* Portais de palavra-passe com a mesma linha que analise-sara */
+#gate, #auth-gate { font-family: var(--sans, "Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif); color-scheme: dark; }
 #gate form, #auth-gate .caixa {
-  background: var(--panel) !important; border: 1px solid var(--line) !important;
-  border-radius: var(--radius, 14px) !important; box-shadow: var(--shadow) !important;
-  border-top: 3px solid var(--primary) !important; padding: 28px !important;
+  background: var(--panel, #1a2f3f) !important;
+  border: 1px solid var(--line, #2f485b) !important;
+  border-radius: var(--radius, 14px) !important;
+  box-shadow: var(--shadow, 0 1px 2px rgba(0,0,0,.2), 0 10px 28px rgba(0,0,0,.18)) !important;
+  border-top: 3px solid var(--primary, #7dc3dd) !important;
+  padding: 28px !important;
 }
 #auth-gate { background: rgba(11,17,25,.96) !important; }
+#gate, #auth-gate { background: rgba(11,17,25,.96) !important; }
 #auth-gate input, #gate input[type=password] {
-  border: 1px solid var(--line) !important; border-radius: var(--radius-sm, 10px) !important;
-  background: var(--panel-2) !important; color: var(--ink) !important;
+  border: 1px solid var(--line, #2f485b) !important; border-radius: var(--radius-sm, 10px) !important;
+  background: var(--panel-2, #22394b) !important; color: var(--ink, #edf4f8) !important; font: inherit !important;
 }
-#auth-gate button, #gate button[type=submit] { border-radius: var(--radius-sm, 10px) !important; background: var(--primary) !important; }
+#auth-gate button, #gate button[type=submit] {
+  border-radius: var(--radius-sm, 10px) !important; background: var(--primary, #7dc3dd) !important; font: inherit !important; font-weight: 600 !important;
+}
+#gate button[type=submit], #auth-gate button { color: #0B1119 !important; }
