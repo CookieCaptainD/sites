@@ -1004,7 +1004,20 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   });
 })();
 </script>
-<link rel="stylesheet" href="../linha-grafica.css"></head>
+<link rel="stylesheet" href="../linha-grafica.css"><style>
+/* semelhança com analise-sara: cantos mais curvos + mesma letra */
+body, input, select, textarea, button { font-family: var(--sans); }
+.setup { border-radius: var(--radius); }
+.setup input[type=text], .setup input[type=file], .setup select, .config select, .config input[type=time],
+.turnos-config select, input[type=time], input[type=text], select {
+  border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+}
+.setup input[type=file]::file-selector-button { border-radius: var(--radius-sm); }
+.tema-btn, .btn-seguinte, #trocar, #exportar-pdf, #btn-tema, .tema, .btn { border-radius: var(--radius-sm); }
+.config, .aviso, .nota-neutral, .limitacao, .pronto, .erro, .info-inicial, .painel, .nota, .card { border-radius: var(--radius); }
+.turnos-config { border-radius: var(--radius-sm); overflow: hidden; }
+.tabela-wrap { border-radius: var(--radius); }
+</style></head>
 <body class="tema-escuro">
 <div id="setup" class="setup">
   <h1>Análise Quiosque Eletrónico</h1>
