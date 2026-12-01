@@ -9,7 +9,15 @@
 <script defer src="assets/vendor/plotly-cartesian.min.js"></script>
 <script defer src="assets/dados.js"></script>
 <script defer src="assets/app.js"></script>
-</head>
+<style>
+#gate{background:rgba(11,17,25,.96)!important;color-scheme:dark;font-family:'Figtree',system-ui,sans-serif!important}
+#gate form{background:#141C26!important;border-color:#2A3B49!important;border-radius:16px!important;box-shadow:0 10px 34px rgba(0,0,0,.45)!important}
+#gate h2{color:#E8EDF2!important}#gate p{color:#A7B8C4!important}#gate label{color:#A7B8C4!important}
+#gate [style*="color:#6c8293"]{color:#8CCBFF!important}
+#gate input{background:#0B1119!important;border-color:#2A3B49!important;color:#E8EDF2!important;border-radius:10px!important}
+#gate-err{color:#F0A560!important}
+#gate button[type=submit]{background:#025688!important;border-radius:10px!important}
+</style></head>
 <body data-page="index">
 <div id="gate" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(244,248,251,.96);backdrop-filter:blur(8px);padding:24px;font-family:'Avenir Next','Segoe UI',Arial,sans-serif">
   <form id="gate-form" style="width:min(100%,420px);background:#fff;border:1px solid #d6e2eb;border-radius:16px;padding:28px;box-shadow:0 8px 30px rgba(22,50,74,.08)">
@@ -65,5 +73,5 @@ else{document.getElementById('gate-err').textContent='Palavra-passe incorreta.';
 <section class="bloco"><h2>Conclusões</h2><div class="conclusoes" id="conclusoes"></div></section>
   </main>
 </div>
-<script src="../auth-usf-ramalde.js" defer></script></body>
+</body>
 </html>
