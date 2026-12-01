@@ -23,6 +23,6 @@
   background: var(--panel-2, #22394b) !important; color: var(--ink, #edf4f8) !important; font: inherit !important;
 }
 #auth-gate button, #gate button[type=submit] {
-  border-radius: var(--radius-sm, 10px) !important; background: var(--primary, #7dc3dd) !important; font: inherit !important; font-weight: 600 !important;
+  border-radius: var(--radius-sm, 10px) !important; background: #0f6c8c !important; font: inherit !important; font-weight: 600 !important;
 }
 #gate button[type=submit], #auth-gate button { color: #fff !important; }
