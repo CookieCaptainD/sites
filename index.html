@@ -1,9 +1,15 @@
 <!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sites — CookieCaptainD</title><link rel="stylesheet" href="site.css"></head>
-<body><main><h1>Sites CookieCaptainD</h1><p class="sub">Espaço unificado. Cada link é único e aponta para um site distinto.</p>
-<div class="grid">
-<a class="card" href="painel-offline-usf/"><h2>Painel offline USF Ramalde</h2><p>Ferramenta local de dados do quiosque; upload de Excels no browser, sem rede.</p></a>
-<a class="card" href="auditoria-usf-ramalde/"><h2>Auditoria USF Ramalde</h2><p>Relatório analítico dos dados do quiosque eletrónico.</p></a>
-<a class="card" href="sara-callbacks-ramalde/"><h2>Callbacks SARA — Ramalde</h2><p>Dashboard analítico das chamadas da central telefónica SARA da USF Ramalde.</p></a>
-<a class="card" href="sara-callbacks-offline/"><h2>Callbacks SARA — offline</h2><p>Painel offline genérico para qualquer USF; sem servidor nem rede.</p></a>
-</div></main></body></html>
+<title>Análise de dados — CookieCaptainD</title><link rel="stylesheet" href="site.css"></head>
+<body class="tema-escuro"><main>
+<div class="topo"><h1>Análise de dados</h1><button id="btn-tema" type="button" aria-label="Alternar tema claro/escuro">Tema claro</button></div>
+<section class="sec"><h2>Genéricos, qualquer USF</h2><p class="sub">Carrega os teus dados. Nada sai do teu dispositivo.</p><div class="grid">
+<a class="card" href="analise-quiosque-eletronico/"><h3>Análise Quiosque Eletrónico</h3><p>Painel offline de um ficheiro. Upload de Excels no browser, sem rede.</p></a>
+<a class="card" href="analise-sara/"><h3>Análise SARA</h3><p>Painel offline genérico para qualquer USF. Sem servidor nem rede.</p></a>
+</div></section>
+<section class="sec"><h2>USF Ramalde</h2><p class="sub">Dados próprios da USF Ramalde.</p><div class="grid">
+<a class="card" href="analise-quiosque-usf-ramalde/"><h3>Análise Quiosque USF Ramalde</h3><p>Relatório analítico dos dados do quiosque eletrónico da USF Ramalde.</p></a>
+<a class="card" href="analise-sara-usf-ramalde/"><h3>Análise SARA USF Ramalde</h3><p>Dashboard analítico das chamadas da central telefónica SARA da USF Ramalde.</p></a>
+</div></section></main>
+<script>(function(){var K='hub-tema',btn=document.getElementById('btn-tema');
+function aplica(e){document.body.classList.toggle('tema-escuro',e);btn.textContent=e?'Tema claro':'Tema escuro';try{localStorage.setItem(K,e?'escuro':'claro');}catch(_){}}
+var g=null;try{g=localStorage.getItem(K);}catch(_){}aplica(g!=='claro');btn.addEventListener('click',function(){aplica(!document.body.classList.contains('tema-escuro'));});})();</script></body></html>

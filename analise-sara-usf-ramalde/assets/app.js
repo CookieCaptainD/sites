@@ -232,7 +232,7 @@
       const salvo = localStorage.getItem('sara-tema');
       if (salvo === 'claro' || salvo === 'escuro') return salvo;
     } catch (e) {}
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+    return 'escuro';
   }
 
   function render() {
