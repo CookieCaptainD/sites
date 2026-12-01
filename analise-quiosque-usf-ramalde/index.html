@@ -232,8 +232,11 @@ body.tema-escuro ::selection { background: #2A5A78; color: #F7FAFC; }
 body.tema-escuro .sidebar nav a.ativo { background: #16334A; }
 body.tema-escuro .etiqueta.facto { color: var(--teal); }
 body.tema-escuro a { color: var(--teal); }
-#btn-tema { position: fixed; right: 18px; bottom: 18px; z-index: 30; font: 600 12px var(--sans); padding: 9px 13px; border: 1px solid var(--line-ctrl); background: var(--panel); color: var(--ink); cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+#btn-tema { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 500; font: 600 13px var(--sans); padding: 10px 14px; border: 1px solid var(--line-ctrl); background: var(--panel); color: var(--ink); cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.18); border-radius: var(--radius-sm, 10px); }
 #btn-tema:hover { border-color: var(--signal); }
+@media (max-width: 900px) {
+  #btn-tema { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); padding: 12px 16px; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.28); border: 2px solid var(--signal); }
+}
 
 @media print {
   @page { size: A4; margin: 12mm; }
@@ -392,7 +395,7 @@ body.tema-escuro a { color: var(--teal); }
   function renderIndex() {
     const s = serie();
     desenhar('chart-serie', [
-      { x: s.map(r => r.data_s), y: s.map(r => r.total), name: 'Senhas emitidas', type: 'scatter', mode: 'lines+markers', line: { color: '#146b5a', width: 2 }, marker: { size: 5 } },
+      { x: s.map(r => r.data_s), y: s.map(r => r.total), name: 'Senhas emitidas', type: 'scatter', mode: 'lines', line: { color: '#146b5a', width: 2 } },
       { x: s.map(r => r.data_s), y: s.map(r => r.atendidos), name: 'Com chamada', type: 'scatter', mode: 'lines', line: { color: '#46607a', width: 2, dash: 'dot' } },
       { x: s.map(r => r.data_s), y: s.map(r => r.efetivado), name: '"Efetivado"', type: 'scatter', mode: 'lines', line: { color: '#6d7f5b', width: 1.5 } },
     ], { height: 380, yaxis: { title: 'Senhas/dia' }, legend: { orientation: 'h', y: 1.15, x: 0 },
@@ -946,9 +949,9 @@ section.bloco > h2 { border-bottom: 1px solid var(--line); }
     <label class="sel-mes-global">Período <select id="sel-mes" aria-label="Escolher mês"><option value="todo">Todo o período (Out + Nov)</option><option value="2026-10">Outubro 2026</option><option value="2026-11">Novembro 2026</option></select></label>
     <span class="periodo-ativo periodo-rotulo" id="periodo-rotulo">Outubro + Novembro</span>
     <button class="exportar" id="exportar-pdf" type="button">Exportar PDF</button>
-    <button id="btn-tema" type="button">Tema claro</button>
     <div class="rodape">Dados do quiosque eletrónico<br>Outubro e Novembro de 2026<br>Sem dados pessoais</div>
   </aside>
+  <button id="btn-tema" type="button">Tema claro</button>
   <section class="pagina" id="index"><main>
     <div class="page-head">
       <div><h1>Resumo executivo</h1><div class="sub">Números, limites e decisões — síntese para a coordenação.</div></div>
