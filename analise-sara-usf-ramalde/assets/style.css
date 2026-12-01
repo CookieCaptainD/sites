@@ -181,7 +181,7 @@ body.relatorio { background: #fff; color: #16324a; }
 .relatorio .capa { border-top: 4px solid #1b6b93; padding: 8px 0 22px; margin-bottom: 26px; }
 .relatorio .capa h1 { font: 750 34px/1.1 var(--display); letter-spacing: -.03em; margin: 0 0 10px; color: #16324a; }
 .relatorio .capa .sub { font-size: 15px; color: #4d6477; max-width: 78ch; line-height: 1.6; }
-.relatorio .capa .meta { margin-top: 14px; font-size: 12px; color: #6c8293; }
+.relatorio .capa .meta { margin-top: 14px; font-size: 12px; color: #4d6477; }
 .relatorio .kpi-rel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 26px; }
 .relatorio .kpi-rel > div { padding: 14px 16px; border: 1px solid #d6e2eb; border-radius: 10px; background: #f7fafc; }
 .relatorio .kpi-rel .v { font: 750 24px/1.1 var(--display); letter-spacing: -.02em; color: #16324a; }
@@ -194,7 +194,7 @@ body.relatorio { background: #fff; color: #16324a; }
 .relatorio th, .relatorio td { padding: 6px 7px; }
 .relatorio .conclusao { font-size: 12.5px; line-height: 1.6; margin-bottom: 8px; break-inside: avoid; }
 .relatorio .chart { height: 260px; break-inside: avoid; }
-.relatorio .nota-rodape { border-top: 1px solid #d6e2eb; margin-top: 20px; padding-top: 10px; font-size: 12px; color: #6c8293; }
+.relatorio .nota-rodape { border-top: 1px solid #d6e2eb; margin-top: 20px; padding-top: 10px; font-size: 12px; color: #4d6477; }
 .relatorio .btn-imprimir {
   position: sticky; top: 12px; z-index: 5; float: right;
   font: 650 13px var(--sans); padding: 10px 14px; cursor: pointer;
