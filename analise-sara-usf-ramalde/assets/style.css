@@ -190,7 +190,7 @@ body.relatorio { background: #fff; color: #16324a; }
 .relatorio h2 { font: 720 20px/1.2 var(--display); letter-spacing: -.02em; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid #d6e2eb; color: #16324a; }
 .relatorio h3 { font: 700 13px/1.3 var(--sans); margin: 14px 0 6px; color: #16324a; }
 .relatorio p { font-size: 12.5px; line-height: 1.6; max-width: 82ch; color: #345066; }
-.relatorio table { font-size: 11.5px; margin: 8px 0 14px; }
+.relatorio table { font-size: 12.5px; margin: 8px 0 14px; }
 .relatorio th, .relatorio td { padding: 6px 7px; }
 .relatorio .conclusao { font-size: 12.5px; line-height: 1.6; margin-bottom: 8px; break-inside: avoid; }
 .relatorio .chart { height: 260px; break-inside: avoid; }
