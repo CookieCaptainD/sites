@@ -61,8 +61,8 @@ body { font-family: var(--sans); }
   border-top: 3px solid #7dc3dd !important;
   padding: 28px !important;
 }
-#auth-gate { background: rgba(11,17,25,.96) !important; }
-#gate, #auth-gate { background: rgba(11,17,25,.96) !important; }
+#auth-gate { background: #12212d !important; }
+#gate, #auth-gate { background: #12212d !important; }
 #auth-gate input, #gate input[type=password] {
   border: 1px solid #2f485b !important; border-radius: var(--radius-sm, 10px) !important;
   background: #22394b !important; color: #edf4f8 !important; font: inherit !important;
