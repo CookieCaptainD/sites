@@ -568,9 +568,9 @@ body.tema-escuro a { color: var(--teal); }
     const g = analise('G_turnos');
     const cortes = g.por_limiar_espera || [];
     desenhar('chart-turnos-cortes', [
-      { x: cortes.map(r => '> ' + r.limiar_min + ' min'), y: cortes.map(r => r.T1.pct), name: 'Turno 1', type: 'bar', marker: { color: '#146b5a' }, text: cortes.map(r => fmt(r.T1.pct) + '%'), textposition: 'outside' },
-      { x: cortes.map(r => '> ' + r.limiar_min + ' min'), y: cortes.map(r => r.T2.pct), name: 'Turno 2', type: 'bar', marker: { color: '#6d7f5b' }, text: cortes.map(r => fmt(r.T2.pct) + '%'), textposition: 'outside' },
-    ], { height: 340, barmode: 'group', yaxis: { title: '% das esperas do turno' }, margin: { l: 55, r: 15, t: 45, b: 50 } });
+      { x: cortes.map(r => '> ' + r.limiar_min + ' min'), y: cortes.map(r => r.T1.pct), name: 'Turno 1', type: 'bar', marker: { color: '#146b5a' }, text: cortes.map(r => fmt(r.T1.pct) + '%'), textposition: 'outside', customdata: cortes.map(r => [fmt(r.T1.acima), fmt(r.T1.n), fmt(r.T1.pct)]), hovertemplate: '<b>Turno 1</b> · %{x}<br>%{customdata[0]} de %{customdata[1]} senhas<br>%{customdata[2]}% das esperas do turno<extra></extra>' },
+      { x: cortes.map(r => '> ' + r.limiar_min + ' min'), y: cortes.map(r => r.T2.pct), name: 'Turno 2', type: 'bar', marker: { color: '#6d7f5b' }, text: cortes.map(r => fmt(r.T2.pct) + '%'), textposition: 'outside', customdata: cortes.map(r => [fmt(r.T2.acima), fmt(r.T2.n), fmt(r.T2.pct)]), hovertemplate: '<b>Turno 2</b> · %{x}<br>%{customdata[0]} de %{customdata[1]} senhas<br>%{customdata[2]}% das esperas do turno<extra></extra>' },
+    ], { height: 340, barmode: 'group', yaxis: { title: '% das esperas do turno', range: [0, 92] }, margin: { l: 55, r: 15, t: 45, b: 50 } });
 
     tabela('tabela-turnos-cortes', cortes, [
       { key: r => '> ' + r.limiar_min + ' min' },
