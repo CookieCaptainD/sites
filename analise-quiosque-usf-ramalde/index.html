@@ -944,6 +944,33 @@ th { background: var(--panel-2); }
 section.bloco { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(16px,2vw,22px); }
 section.bloco > h2 { border-bottom: 1px solid var(--line); }
 
+/* Ajustes responsivos das caixas (dez 2026) */
+.grid2 > *, .grid3 > *, .painel, .chamada, .proximo, section.bloco { min-width: 0; }
+.kpi { border-radius: 0; overflow-wrap: break-word; hyphens: auto; }
+.chamada p, .painel p.nota { max-width: none; }
+.chamada p:last-child { margin-bottom: 0; }
+.chamada > :first-child, .chamada > :first-child > p:first-child { margin-top: 0; }
+@media (max-width: 1240px) {
+  .kpi:nth-child(2n) { border-right: 0; }
+  .kpi:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 900px) {
+  .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { flex-wrap: wrap; overflow: visible; gap: 10px 14px; }
+  .sidebar nav { order: 3; flex: 1 1 100%; overflow-x: auto; scrollbar-width: thin; }
+  .sidebar .sel-mes-global { flex-direction: row; align-items: center; flex: 1 1 200px; }
+  .sidebar .periodo-rotulo { display: none; }
+  .acoes-lateral { flex: 0 0 auto; }
+}
+@media (max-width: 600px) {
+  .kpi-strip { grid-template-columns: minmax(0, 1fr); }
+  .kpi { border-right: 0; border-bottom: 1px solid var(--line); padding: 14px 12px; }
+  .kpi:last-child { border-bottom: 0; }
+  section.bloco { padding: 14px 12px; }
+  .painel, .chamada, .proximo { padding: 14px 12px; }
+  .tabela-wrap { padding: 6px; }
+}
+
 </style></head>
 <body data-page="index">
 <div class="shell">
