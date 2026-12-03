@@ -950,6 +950,9 @@ section.bloco > h2 { border-bottom: 1px solid var(--line); }
 .chamada p, .painel p.nota { max-width: none; }
 .chamada p:last-child { margin-bottom: 0; }
 .chamada > :first-child, .chamada > :first-child > p:first-child { margin-top: 0; }
+/* Texto justificado */
+main p, main li, .proximo, .kpi .den, .kpi .mini, main .mini, .painel p.nota, .lede, .page-head .sub { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
+main td p, main th p, .kpi p, .deslize, .foo, .foo p { text-align: left; }
 @media (max-width: 1240px) {
   .kpi:nth-child(2n) { border-right: 0; }
   .kpi:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
